@@ -1,0 +1,246 @@
+id,text,source,date,rating
+s001,honestly just needs to be faster and simpler,survey,2026-11-13,3
+s002,"I get an ""unexpected error"" box and then it quits. Happens when editing repeating items.",support_email,2026-11-26,
+s003,pretty but sluggish,app_store,2026-10-18,3
+s004,asdfgh,in_app,2026-10-25,
+s005,archive finished classes so they stop showing up,play_store,2026-08-12,3
+s006,why did you move the add button?? muscle memory ruined,app_store,2026-11-05,2
+s007,its ok i guess,play_store,2026-10-11,3
+s008,Reminders are firing in the wrong time zone since I got back from a trip.,support_email,2026-07-31,
+s009,i typed a whole paragraph of notes and it was gone when i came back,app_store,2026-12-12,1
+s010,font is tiny and there is no setting to make it bigger,app_store,2026-10-10,2
+s011,froze during a timer and i had to restart my phone,app_store,2026-07-27,2
+s012,"password reset email never shows up, checked spam 3 times",play_store,2026-08-08,1
+s013,i get the reminder like 3 hours late,app_store,2026-08-16,2
+s014,crashes every time i open a task with a photo,app_store,2026-11-20,1
+s015,The link in your help center leads to a page that does not exist.,support_email,2026-07-30,
+s016,would pay extra for themes tbh,in_app,2026-10-01,3
+s017,"Hi, I'm locked out of my account. It says wrong password but I just reset it an hour ago.",support_email,2026-10-10,
+s018,would recommend to a friend,survey,2026-07-27,4
+s019,"battery drain is crazy, its the top app in my settings",app_store,2026-08-22,2
+s020,tapping a notification just opens the home screen instead of the task,play_store,2026-07-19,2
+s021,need a backup option i can save myself,in_app,2026-10-16,3
+s022,Since Tuesday nothing I type on the desktop saves. It is there until I reload the page.,support_email,2026-08-26,
+s023,dont trust it anymore. my data just disappears,app_store,2026-11-27,1
+s024,"custom reminder times would be great, 24 hr before is not enough",survey,2026-11-04,3
+s025,cant sort by due date??,survey,2026-09-20,2
+s026,it buzzed me at 3am for something due next week,play_store,2026-11-12,1
+s027,let me turn off the daily motivation alerts,in_app,2026-07-21,2
+s028,calendar connection disconnects every few days and i have to redo it,play_store,2026-12-13,1
+s029,"says ""no internet connection"" even on full wifi, and then nothing works offline either",play_store,2026-08-25,1
+s030,"please delete my old account and help me get into the new one, they got mixed up somehow",support_email,2026-11-07,
+s031,n/a,survey,2026-07-18,
+s032,Events imported from my school calendar show up one day early.,support_email,2026-12-18,
+s033,notifications are good but please let me set quiet hours,app_store,2026-07-06,3
+s034,please add search. scrolling through 200 tasks is silly,play_store,2026-10-03,3
+s035,restore purchase button does nothing,play_store,2026-09-28,1
+s036,let me export to pdf so i can print my week,app_store,2026-11-28,3
+s037,worst,play_store,2026-10-09,1
+s038,tapping the plus button makes the whole thing shut down,app_store,2026-09-17,1
+s039,pretty good so far,play_store,2026-07-14,4
+s040,My completed items reappear as incomplete whenever I open the app on a second device.,support_email,2026-12-08,
+s041,good overall!! just wish sharing was easier and maybe a widget,play_store,2026-10-02,4
+s042,where is dark mode,play_store,2026-08-03,4
+s043,"I can't get past the welcome screen, the continue button for signing in is greyed out",app_store,2026-07-15,1
+s044,test,in_app,2026-12-10,
+s045,invite link says expired the second i send it,play_store,2026-08-08,2
+s046,The verification code arrives after it has already expired. Tried five times now.,support_email,2026-11-15,
+s047,it logged me out in the middle of finals week and the reset link was broken,app_store,2026-07-23,2
+s048,"synced fine for a year and now its stuck on ""syncing..."" all day",play_store,2026-07-16,2
+s049,settings menu is a maze,in_app,2026-11-18,2
+s050,too many steps to get in. password then code then another popup,survey,2026-10-16,2
+s051,works but typing has a noticeable delay,app_store,2026-07-17,3
+s052,it overwrote my newer notes with an old version,in_app,2026-11-22,1
+s053,love it but please add a snooze button on the reminder,app_store,2026-12-03,4
+s054,hate the redesign. bring back the old layout,play_store,2026-09-10,1
+s055,add a pomodoro timer,app_store,2026-09-27,3
+s056,every tap takes 2-3 sec to register,play_store,2026-09-19,1
+s057,love it!!,app_store,2026-11-09,5
+s058,I receive the same reminder four times in a row for each assignment.,support_email,2026-11-25,
+s059,google calendar import pulls in the wrong dates,play_store,2026-07-24,2
+s060,NO notifications at all even though everything is turned on,play_store,2026-09-02,1
+s061,better than the paper planner i never opened,app_store,2026-08-18,4
+s062,good app but it crashes about once a day,app_store,2026-07-31,3
+s063,can it read my canvas due dates automatically?,in_app,2026-10-30,3
+s064,too cluttered. i just want my list,survey,2026-08-12,2
+s065,would love to collaborate with my roommate on the chores list,app_store,2026-07-22,4
+s066,"cant create new account, says email already in use but ive never used this app",play_store,2026-07-27,1
+s067,"LOGIN LOOP. enter password, loading, back to password. forever",play_store,2026-11-27,1
+s068,bad,app_store,2026-11-21,1
+s069,password field wont let me paste from my password manager,app_store,2026-09-26,1
+s070,"fyi theres a typo on the settings page, says ""notificatons""",in_app,2026-07-07,3
+s071,doesnt work without wifi. useless on the train,app_store,2026-09-27,2
+s072,takes forever to load. like 15 seconds staring at the logo,app_store,2026-07-25,2
+s073,I changed my email address and now neither the old one nor the new one lets me in.,support_email,2026-07-18,
+s074,the onboarding tour wont go away and covers the buttons,app_store,2026-09-30,2
+s075,meh,app_store,2026-11-01,2
+s076,i'd pay once but not another subscription,play_store,2026-11-24,2
+s077,clean look but takes 4 taps to add one thing,app_store,2026-10-11,4
+s078,hi,in_app,2026-12-01,
+s079,"Two issues: I was billed twice, and also my tasks are not syncing to my laptop.",support_email,2026-07-26,
+s080,"used another app before, this one is about the same",app_store,2026-07-14,3
+s081,imported my class schedule and every event got doubled in google cal,app_store,2026-07-16,2
+s082,reminders dont go off. missed a quiz because of it,app_store,2026-09-15,1
+s083,bring back the old calendar view,play_store,2026-08-27,2
+s084,good value if the price stayed at last years level,survey,2026-09-19,3
+s085,voice input gets every class name wrong,play_store,2026-08-01,3
+s086,i have to pull down to refresh like 6 times before my stuff updates,survey,2026-08-27,2
+s087,"the last update made it noticeably slower, animations chug",app_store,2026-11-27,2
+s088,login page keyboard covers the sign in button on small phones,in_app,2026-09-06,2
+s089,"free trial is a trap, asks for a card first",app_store,2026-09-26,1
+s090,alarms stopped working after i updated my phone,play_store,2026-10-23,1
+s091,"cant choose which calendars to import, it dumps all of them in",play_store,2026-09-11,2
+s092,attachments wont upload over 5mb,in_app,2026-10-05,2
+s093,login is fine most days but the face id option disappeared after the last version,survey,2026-10-02,3
+s094,filter by class would help a lot,in_app,2026-11-22,3
+s095,outlook calendar support would make this perfect,app_store,2026-09-08,4
+s096,I can't find where to change my notification settings after the redesign.,support_email,2026-11-10,
+s097,My teammate accepted the invite but cannot see any of the shared tasks.,support_email,2026-08-15,
+s098,two factor code not working,in_app,2026-08-24,
+s099,used to be free to have more than 3 classes. now its premium?? come on,in_app,2026-11-30,2
+s100,I would like to download all of my information before the semester ends. How?,support_email,2026-09-06,
+s101,"sharing works great, just let me set view only for some people",play_store,2026-07-04,4
+s102,mostly good but the ipad and iphone never agree with each other,app_store,2026-08-01,3
+s103,deleted tasks keep coming back from the dead lol,app_store,2026-11-27,2
+s104,spanish language option for my mom?,in_app,2026-10-02,4
+s105,ical subscribe link would be really handy,survey,2026-09-18,4
+s106,would be nice if i could stay signed in on the school computers longer than 10 min,play_store,2026-07-10,3
+s107,"need to view my schedule without data, im on a small plan",in_app,2026-07-16,3
+s108,monthly is fine but yearly should be cheaper than it is,app_store,2026-11-26,3
+s109,swipe to complete would be nicer than the tiny checkbox,play_store,2026-10-06,4
+s110,Does your app support importing an .ics file from our registrar? I could not find it.,support_email,2026-12-19,
+s111,"runs hot after a while, not a huge deal",play_store,2026-10-01,3
+s112,"cant tell which item is overdue, the red is basically pink",in_app,2026-10-15,
+s113,everything useful is behind the paywall now,app_store,2026-08-08,2
+s114,The app force closes whenever I try to add an attachment. Android 15.,support_email,2026-11-16,
+s115,can we assign tasks to different people,in_app,2026-08-08,3
+s116,too many ads between screens,play_store,2026-11-01,2
+s117,keeps asking me to rate it. this is my rating,app_store,2026-11-14,2
+s118,How do I cancel my subscription? I can't find the option anywhere in settings.,support_email,2026-07-20,
+s119,reminder for a task i already finished?? again,in_app,2026-09-12,
+s120,why is this 400mb. it keeps eating storage,play_store,2026-11-05,2
+s121,the tasks i add on my phone dont show up on the web,app_store,2026-08-31,1
+s122,CHECK OUT MY PROFILE for free gift cards!!!,play_store,2026-07-27,5
+s123,lost EVERYTHING after updating. three months of assignments gone,play_store,2026-07-24,1
+s124,five stars bc my professor told us to,app_store,2026-10-10,5
+s125,this is not the game i was looking for,play_store,2026-10-21,1
+s126,more color themes!!,play_store,2026-09-15,3
+s127,notification sound doesnt play on my watch,app_store,2026-09-26,2
+s128,it wont even open anymore. icon bounces and nothing,play_store,2026-08-16,1
+s129,two way calendar sync pleeease,in_app,2026-10-23,4
+s130,sign in with google does nothing when i tap it,app_store,2026-07-13,1
+s131,"new design is confusing, i cant find anything",play_store,2026-10-09,2
+s132,Are you hiring interns for next summer?,support_email,2026-07-29,
+s133,looks nice but the icons are unlabeled so i just guess,survey,2026-09-10,4
+s134,i want to share a list with my group project,app_store,2026-08-29,3
+s135,slow to open and dark mode would be nice too,app_store,2026-11-15,2
+s136,tasks made offline vanished when i got signal back,play_store,2026-10-31,2
+s137,"offline mode would be amazing, the library basement has no signal",play_store,2026-07-06,3
+s138,pop up to buy premium every 2 minutes,app_store,2026-07-11,1
+s139,apple sign in made me a second empty account. where is my stuff,play_store,2026-10-20,1
+s140,export button makes an empty file,app_store,2026-09-11,2
+s141,need a proper week view in the calendar,play_store,2026-07-17,3
+s142,"wish there was a compact view, so much empty space",play_store,2026-10-19,3
+s143,sync finally works!!! thank you devs,play_store,2026-10-28,5
+s144,the alerts are either silent or all at once in the morning,survey,2026-11-09,2
+s145,Our study group of six would like a single invoice. Is that possible?,support_email,2026-08-07,
+s146,"new update is so much faster, nice work",app_store,2026-09-30,5
+s147,wish i could set more than one reminder per task,app_store,2026-09-15,3
+s148,"shared lists only let the owner edit, pointless",play_store,2026-08-29,2
+s149,loading loading loading,in_app,2026-10-28,
+s150,This got me through the semester.,app_store,2026-12-15,5
+s151,super laggy on older phones,play_store,2026-11-18,2
+s152,"ty for fixing the crash, works now",app_store,2026-11-02,4
+s153,my cat walked on my phone and now i have a task called jjjjjjjjj. still 5 stars,app_store,2026-10-11,5
+s154,"my streak reset to zero even tho i logged everything, guess it didnt save",app_store,2026-07-12,2
+s155,"let us pick colors for each class, they all look the same",play_store,2026-10-23,3
+s156,the streak counter is wrong,play_store,2026-12-05,3
+s157,keeps logging me out every single day. so annoying,play_store,2026-12-14,2
+s158,why do i have to sign in again every time i close the app,in_app,2026-07-19,2
+s159,"sync works if i force close and reopen, otherwise no",survey,2026-07-13,3
+s160,printing cuts off the right side of the page,play_store,2026-08-07,2
+s161,dark theme exists but half the screens are still bright white,app_store,2026-11-18,3
+s162,keeps crashing on my pixel since the newest update,play_store,2026-10-16,2
+s163,idk if its my phone but it freezes a lot,play_store,2026-07-24,2
+s164,it should cache my list so i can at least read it with no internet,survey,2026-12-04,3
+s165,cant remove someone from my shared board,app_store,2026-08-29,2
+s166,love the calendar but it crashes when i open august,play_store,2026-08-08,3
+s167,app closes by itself right after the splash screen,play_store,2026-08-04,1
+s168,cant add tasks when offline,in_app,2026-09-29,2
+s169,need comments on shared items so we stop texting about them,survey,2026-12-16,3
+s170,freezes then dies when i scroll the month view,app_store,2026-09-13,2
+s171,week starts on sunday and i cant change it,in_app,2026-07-22,2
+s172,notes attached to assignments are blank now. they were not blank yesterday,play_store,2026-10-10,1
+s173,"white screen on startup, have to reinstall to fix it",play_store,2026-11-24,1
+s174,crash crash crash,in_app,2026-08-06,1
+s175,auto renewed with no email warning,play_store,2026-08-22,1
+s176,"the group feature needs a paid plan for every member, thats rough",app_store,2026-11-13,2
+s177,opened it on a flight and it was just blank. whats the point,app_store,2026-10-27,1
+s178,"honestly worth the money, but offer a family or roommate plan",play_store,2026-10-25,5
+s179,duplicates everywhere. every item shows up twice after syncing,play_store,2026-07-16,2
+s180,got billed after i cancelled. want a refund,play_store,2026-08-12,1
+s181,where did the archive go,in_app,2026-10-02,
+s182,recurring classes cant skip holidays,app_store,2026-11-25,3
+s183,random crashes when switching between classes,survey,2026-11-21,2
+s184,idk just didnt click for me,play_store,2026-07-01,2
+s185,app crashes on login,app_store,2026-08-11,1
+s186,"downloaded for class, havent used it much yet",play_store,2026-07-16,3
+s187,My card was declined by your checkout page three times but works everywhere else.,support_email,2026-11-05,
+s188,half my entries are missing on web,in_app,2026-11-25,
+s189,great app,play_store,2026-12-06,5
+s190,Two of my class lists vanished overnight. Is there any way to restore them?,support_email,2026-10-17,
+s191,search never finds anything even when the task is right there,app_store,2026-12-04,2
+s192,the undo button doesnt undo,app_store,2026-10-30,2
+s193,tags or folders would be great for organizing,play_store,2026-08-02,3
+s194,airplane mode = empty app,play_store,2026-07-30,2
+s195,cant log in since the update. just spins on the sign in screen,app_store,2026-09-21,1
+s196,nice. only gripe is the reminders are kinda easy to miss,app_store,2026-09-05,4
+s197,be able to email my list to myself,survey,2026-07-02,3
+s198,only thing missing is offline support,app_store,2026-11-04,4
+s199,black screen when i rotate my tablet,play_store,2026-10-04,2
+s200,I was charged for the yearly plan during what was supposed to be a free trial. Please refund.,support_email,2026-09-26,
+s201,"unusable. opens, shows my list for half a second, closes",app_store,2026-12-11,1
+s202,ur support never answers,app_store,2026-10-31,1
+s203,reminders work on android but not on my chromebook,play_store,2026-11-10,2
+s204,checked off items keep coming back unchecked,play_store,2026-12-09,1
+s205,so slowwww lately,in_app,2026-11-22,2
+s206,"sync is so slow, sometimes takes an hour for changes to appear on my tablet",app_store,2026-11-19,2
+s207,price went up without any warning,app_store,2026-11-20,2
+s208,is there a student discount?,in_app,2026-10-16,3
+s209,nothing to add,survey,2026-08-23,
+s210,the month view takes ages to render,play_store,2026-11-17,2
+s211,let me drag things around on the calendar to reschedule,app_store,2026-10-07,3
+s212,$8 a month is way too much for a student,play_store,2026-11-03,2
+s213,no way to leave a group i was added to,in_app,2026-11-02,2
+s214,"Hello, I am writing from a marketing agency and would love to discuss a partnership opportunity.",support_email,2026-10-09,
+s215,assignments from canvas show up with no title,app_store,2026-07-07,2
+s216,switching weeks is painfully slow,survey,2026-10-25,2
+s217,When I have no connection the app shows an error and I lose whatever I was typing.,support_email,2026-08-13,
+s218,way too many notifications. stop pinging me about my streak,play_store,2026-09-01,2
+s219,due dates randomly shift by one day,app_store,2026-08-23,2
+s220,"screen reader reads every button as just ""button""",survey,2026-08-06,2
+s221,made an account on my laptop but the phone says no user found??,app_store,2026-07-25,2
+s222,the little confetti when you finish everything is the best part of my day,app_store,2026-08-11,5
+s223,"paid for pro, still shows ads and says free plan",play_store,2026-12-19,1
+s224,dark mode please my eyes hurt at night,app_store,2026-09-12,3
+s225,The light grey text on white is very hard to read. Could you add a high contrast option?,support_email,2026-07-21,
+s226,editing the due date sometimes kills the app,in_app,2026-08-18,2
+s227,speed got worse once i had a few hundred tasks,survey,2026-12-06,3
+s228,repeat every other week is not an option,app_store,2026-08-08,3
+s229,does what it says,play_store,2026-09-26,4
+s230,"pls sync with google calendar, i dont want to type everything twice",app_store,2026-07-18,3
+s231,gpa calculator would be a nice addition,play_store,2026-12-02,3
+s232,Scrolling stutters badly on my three year old phone. Other apps are fine.,support_email,2026-11-14,
+s233,subtasks. please. big assignments need steps,survey,2026-12-10,3
+s234,one crash after update but seems ok now,play_store,2026-11-24,3
+s235,"plz make widget update faster, shows yesterdays tasks",app_store,2026-09-18,3
+s236,"cant login AND the reminders stopped, what happened this week",app_store,2026-11-23,2
+s237,the timer keeps running after i stop it,play_store,2026-07-19,2
+s238,an apple watch app would be cool,play_store,2026-09-03,4
+s239,is there a csv export? i want my data,play_store,2026-08-16,3
+s240,spinner for a full minute just to open the calendar tab,play_store,2026-07-16,1
+s241,"search only finds titles, not the text inside notes",app_store,2026-11-14,3
+s242,charged me twice this month and no reply from anyone,app_store,2026-10-16,1
+s243,the white background is blinding,in_app,2026-09-02,3
+s244,"ever since the update its slow, crashes, and lost my stuff. uninstalling",app_store,2026-12-05,1
+s245,widget looks ugly and cuts off the text,app_store,2026-08-05,3

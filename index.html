@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback Triage</title>
+  <meta name="description" content="Turn messy user feedback into themes, a RICE ranking and a Now / Next / Later roadmap. Runs in your browser.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="web/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div>
+        <h1>Feedback Triage</h1>
+        <p class="sub">Turn a pile of user feedback into a ranked roadmap. Your data stays in your browser.</p>
+      </div>
+      <div class="row">
+        <button type="button" id="load-sample" class="quiet">Load sample</button>
+        <label class="button" for="file">Upload CSV</label>
+        <input type="file" id="file" accept=".csv,text/csv" class="visually-hidden">
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="synthetic" class="notice" role="note" hidden></div>
+    <div class="statusline">
+      <p id="status" role="status">Loading sample data...</p>
+      <p id="engine" role="status"></p>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <details class="paste">
+      <summary>Paste CSV instead</summary>
+      <label for="paste" class="hint">Header row: id,text,source,date,rating. Rating is 1 to 5 or blank.</label>
+      <textarea id="paste" rows="6" spellcheck="false" placeholder="id,text,source,date,rating"></textarea>
+      <button type="button" id="analyze-paste">Analyze pasted CSV</button>
+    </details>
+
+    <div id="results" class="layout" hidden>
+      <section aria-labelledby="themes-h" class="themes">
+        <h2 id="themes-h" tabindex="-1">Ranked themes</h2>
+        <p class="hint">Set effort in person-weeks and the roadmap updates. Select a theme to read its feedback and move rows that are in the wrong place. With the keyboard, choose a theme in "Move to" and press Enter.</p>
+        <table id="themes">
+          <thead>
+            <tr>
+              <th scope="col">#</th><th scope="col">Theme</th><th scope="col">Reach</th><th scope="col">Impact</th>
+              <th scope="col" title="Confidence">Conf.</th><th scope="col">Effort</th><th scope="col">RICE</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <details class="how">
+          <summary>How it works, and how often it is wrong</summary>
+          <ul id="formulas">
+            <li>A small language model (all-MiniLM-L6-v2) puts each item in the theme whose example sentences are closest in meaning, or in "Other" if none is close enough. A keyword match adds a little weight. Pure praise is set aside. If the model cannot load, keyword rules group the items instead.</li>
+            <li>On 100 held-out synthetic items, one-to-one grouping accuracy was 57% (keywords alone: 33%) and 32% landed in "Other". Read the items before acting on a theme.</li>
+            <li>RICE = reach x impact x confidence / effort.</li>
+            <li>Reach: items in the theme.</li>
+            <li>Severity of one item, 0 to 1: (5 - rating) / 4. Severe wording such as "crash" or "refund" raises it to at least 0.85 when the rating is below 4. Without a rating it is judged from the wording.</li>
+            <li>Impact: 0.25 + 2.75 x mean severity. Praise is set to 0.</li>
+            <li>Confidence, 0 to 1: 0.4 x reach / (reach + 3), plus 0.2 x sources (up to 3) / 3, plus 0.2 x agreement in severity, plus 0.2 x how closely items matched the theme.</li>
+            <li>A row you move counts as a full match for confidence. Moves last until you load new data.</li>
+            <li>The weights are judgment calls. English only.</li>
+          </ul>
+        </details>
+      </section>
+
+      <aside aria-labelledby="road-h">
+        <h2 id="road-h">Roadmap</h2>
+        <div class="row">
+          <label for="capacity">Person-weeks per horizon</label>
+          <input type="number" id="capacity" min="0.5" step="0.5" value="4" inputmode="decimal">
+        </div>
+        <div id="roadmap" class="horizons"></div>
+        <p id="rule" class="hint"></p>
+        <div class="row">
+          <button type="button" id="export-csv" class="quiet">Download CSV</button>
+          <button type="button" id="export-md" class="quiet">Download Markdown</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <noscript><p class="wrap">This page needs JavaScript to analyze feedback.</p></noscript>
+  <script type="module" src="web/app.js"></script>
+</body>
+</html>

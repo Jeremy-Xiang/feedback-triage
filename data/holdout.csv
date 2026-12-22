@@ -1,0 +1,101 @@
+id,text,source,date,rating,theme_label
+h001,different sound for urgent stuff would be good,in_app,2026-08-02,3,notifications
+h002,the magic link you email me opens a blank page so im never actually in,app_store,2026-10-06,1,login
+h003,blackout dates for spring break so class doesnt show,play_store,2026-10-20,3,calendar
+h004,im typing the right thing!!! it keeps saying nope,play_store,2026-11-25,1,login
+h005,school SSO dumps me on an error when it tries to send me back,survey,2026-09-11,2,login
+h006,the little cloud icon has been spinning since sunday and nothing uploads,play_store,2026-07-05,2,sync
+h007,nah,play_store,2026-07-17,1,other
+h008,"kaput. tap the icon, flash, desktop",play_store,2026-08-09,1,crash
+h009,Please store my data on the device so I can view it while travelling abroad without service.,support_email,2026-08-07,,offline
+h010,the lookup box only matches if i spell it exactly,in_app,2026-09-21,2,find_organize
+h011,why does a list need the internet at all,play_store,2026-10-11,1,offline
+h012,"stuck on a frozen screen, buttons do nothing, only force quit works",app_store,2026-09-04,1,crash
+h013,I have limited vision and the text does not grow when I enlarge my system font.,support_email,2026-12-17,,design
+h014,"added my friend, they see an empty page",play_store,2026-08-04,2,sharing
+h015,"feels busy, lots of boxes inside boxes",survey,2026-10-10,3,design
+h016,send a single assignment to a classmate,play_store,2026-10-17,3,sharing
+h017,"nudges come at weird hours, usually while im asleep",survey,2026-12-19,3,notifications
+h018,linked gcal and now my dentist appointments are listed as coursework,app_store,2026-08-16,2,calendar
+h019,The program terminates without warning whenever I rotate to landscape.,support_email,2026-09-20,,crash
+h020,the plus sits right under my thumb and i hit it by accident constantly,in_app,2026-12-16,2,design
+h021,hard copy option? i like crossing things off with a pen,app_store,2026-09-10,3,export
+h022,my retinas. please. a night theme,app_store,2026-10-13,3,design
+h023,me and my partner need one checklist we can both tick,app_store,2026-07-22,3,sharing
+h024,icons are cute but i have no idea what they mean,app_store,2026-07-06,3,design
+h025,nice mascot,app_store,2026-07-22,4,other
+h026,How can I save a copy of my completed work as a file on my computer?,support_email,2026-10-20,,export
+h027,the spreadsheet it spits out has gibberish characters,play_store,2026-11-16,2,export
+h028,"passed all my classes, coincidence? probably",app_store,2026-07-11,5,other
+h029,i paid for this and it shuts itself down whenever i open a class,app_store,2026-12-01,1,crash
+h030,"elevator, tunnel, basement: nothing loads",app_store,2026-09-16,2,offline
+h031,weekly report i can attach for my advisor,in_app,2026-07-08,3,export
+h032,my two devices seem to live in different universes,survey,2026-12-17,3,sync
+h033,someone in our project deleted everyones items and theres no permissions,app_store,2026-10-11,2,sharing
+h034,ended my trial on day 2 and you still took the money,play_store,2026-07-26,1,billing
+h035,every morning its asking who i am again,play_store,2026-08-29,2,login
+h036,changed phones and now it wont accept the six digits from my authenticator,app_store,2026-10-07,2,login
+h037,adding a single item shouldnt make me wait this long,in_app,2026-11-28,2,speed
+h038,Can the plan be paused over the summer so I am not paying while out of school?,support_email,2026-09-20,,billing
+h039,it told me to submit something i turned in two days ago,app_store,2026-10-30,2,notifications
+h040,I would like a single summary each evening instead of separate pings.,support_email,2026-10-01,,notifications
+h041,landscape layout on tablet is just a stretched phone screen,play_store,2026-08-28,3,design
+h042,"didnt know half of this was locked until i paid, and then more was locked",app_store,2026-08-06,2,billing
+h043,"poof. my entire spring plan, gone",play_store,2026-10-07,1,sync
+h044,"hundreds of finished items clogging the list, need a way to filter them out",app_store,2026-08-15,3,find_organize
+h045,"phone says 12 things, website says 9. which is it",app_store,2026-07-03,2,sync
+h046,"My username is apparently taken, by me. Registration refuses it and so does the entry screen.",support_email,2026-09-24,,login
+h047,chef's kiss,app_store,2026-08-05,5,other
+h048,whole thing locks up if i paste a long block of text,app_store,2026-08-08,2,crash
+h049,it has bailed on me three times during one study session,survey,2026-12-06,2,crash
+h050,My phone becomes very warm and the battery falls quickly while the app is open.,support_email,2026-07-31,,speed
+h051,skip,survey,2026-10-14,,other
+h052,a three day view would be perfect,in_app,2026-11-25,3,calendar
+h053,I represent a software reseller and would like to speak with your sales lead.,support_email,2026-12-17,,other
+h054,"edits dont stick, next time i look its the old version",in_app,2026-09-02,2,sync
+h055,too expensive for what you get,survey,2026-08-27,2,billing
+h056,"exam shows thursday here, its friday on my actual calendar",play_store,2026-07-07,2,calendar
+h057,There is an unfamiliar $47.99 from you on my bank statement.,support_email,2026-08-01,,billing
+h058,I am switching to another planner and want to take my records with me.,support_email,2026-11-14,,export
+h059,wanted to try the new widget but i cant even get into my account,play_store,2026-07-26,2,login
+h060,Our university switched email domains and I am unable to access my old profile.,support_email,2026-11-19,,login
+h061,my timetable feed from the registrar never pulls through,app_store,2026-12-06,3,calendar
+h062,refund. now.,app_store,2026-09-07,1,billing
+h063,"half a second here, two seconds there, adds up",play_store,2026-07-16,3,speed
+h064,startup time needs serious work,survey,2026-09-11,3,speed
+h065,reinstalled and none of my classes came back,app_store,2026-10-21,1,sync
+h066,would rather pay a few bucks one time,play_store,2026-07-14,3,billing
+h067,ever since the makeover i feel lost in my own planner,app_store,2026-11-04,2,design
+h068,it just dies mid sentence while im typing,play_store,2026-08-12,2,crash
+h069,"i know i wrote that professors office hours somewhere, no way to look it up",app_store,2026-07-04,3,find_organize
+h070,finished stuff on the laptop still shows as due on my phone,app_store,2026-09-09,1,sync
+h071,total silence before my midterm. thanks for nothing,app_store,2026-08-25,1,notifications
+h072,who thought pale yellow on white was readable,play_store,2026-07-06,2,design
+h073,molasses. absolute molasses,app_store,2026-11-27,2,speed
+h074,installed size keeps ballooning and my phone is crawling,play_store,2026-10-19,1,speed
+h075,"cannot get past the captcha, it just reloads",in_app,2026-08-12,1,login
+h076,let me pin the important ones to the top,play_store,2026-12-15,3,find_organize
+h077,archive page = instant exit,in_app,2026-12-15,2,crash
+h078,show who checked something off in our group,in_app,2026-10-26,3,sharing
+h079,EARN $500 A DAY FROM HOME tap here,play_store,2026-12-15,5,other
+h080,our apartment would use this for groceries if we could all edit,app_store,2026-10-01,4,sharing
+h081,spotty campus wifi makes it hang then refuse to show anything,app_store,2026-07-28,3,offline
+h082,cant mute just one class,app_store,2026-07-05,3,notifications
+h083,"design is lovely, shame about being charged twice",app_store,2026-08-31,2,billing
+h084,Could items be grouped by course and then ordered by deadline?,support_email,2026-10-27,,find_organize
+h085,the upsell banner covers half my screen,in_app,2026-08-15,2,billing
+h086,Is there support for an alternating A and B week schedule?,support_email,2026-12-03,,calendar
+h087,"got it yesterday, no opinion so far",play_store,2026-12-03,3,other
+h088,why is my lock screen full of you,play_store,2026-07-19,2,notifications
+h089,runs smooth now but not one reminder since the patch,in_app,2026-08-26,2,notifications
+h090,scrolling is like a slideshow,app_store,2026-07-09,2,speed
+h091,Is it possible for a tutor to view my progress without being able to change anything?,support_email,2026-07-20,,sharing
+h092,the bell icon says on but my phone never makes a peep,play_store,2026-11-20,1,notifications
+h093,zzzzz,in_app,2026-07-28,,other
+h094,"An assignment I removed last week has returned, and a newer one is missing.",support_email,2026-11-25,,sync
+h095,let me jot stuff down with data off and upload later,in_app,2026-12-18,2,offline
+h096,let me overlay work shifts on top of my classes,survey,2026-07-15,4,calendar
+h097,is this thing on,in_app,2026-11-13,,other
+h098,solid,play_store,2026-08-02,4,other
+h099,works great until the signal drops,survey,2026-07-24,3,offline
+h100,cool update but where is all my work?? the list is bare on every device except my old one,play_store,2026-10-16,1,sync

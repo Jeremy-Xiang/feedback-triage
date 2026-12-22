@@ -1,0 +1,101 @@
+id,text,source,date,rating,theme_label
+e001,finally turned in everything on time this month,app_store,2026-11-07,5,other
+e002,where did my notes go,in_app,2026-09-07,1,sync
+e003,error message then it shuts off,in_app,2026-09-06,1,crash
+e004,Performance on my older tablet is poor. Typing lags several seconds behind.,support_email,2026-12-07,,speed
+e005,please let me check my list underground on the subway,play_store,2026-07-04,3,offline
+e006,After getting a new phone I cannot get into my account because the security code goes to my old number.,support_email,2026-09-22,,login
+e007,also the font changed?? anyway my tasks from my laptop are still not on my phone,app_store,2026-09-01,2,sync
+e008,pdf of my schedule please,in_app,2026-08-20,3,export
+e009,need a way to get my stuff out as a spreadsheet,app_store,2026-08-25,3,export
+e010,no way to look up an old assignment without scrolling forever,app_store,2026-12-10,3,find_organize
+e011,opened it this morning and my lists are empty,play_store,2026-07-23,1,sync
+e012,fine on wifi at home but the lag when scrolling long lists is bad,app_store,2026-09-25,3,speed
+e013,"obsessed, 10/10",app_store,2026-07-14,5,other
+e014,bought premium but its still locked,play_store,2026-09-17,1,billing
+e015,cant read the small grey letters,play_store,2026-10-30,2,design
+e016,downloaded file from export is blank,play_store,2026-09-26,2,export
+e017,had to retype stuff because the other device didnt have it,survey,2026-12-10,2,sync
+e018,signing up took three tries before it accepted my school email,survey,2026-07-23,3,login
+e019,"quits on me randomly, maybe twice a day",play_store,2026-07-18,2,crash
+e020,it has gotten really sluggish over the semester,survey,2026-09-07,3,speed
+e021,opening a class page takes forever,in_app,2026-10-15,2,speed
+e022,"boom, back to home screen every time i hit save",app_store,2026-09-05,1,crash
+e023,screen is way too busy,survey,2026-12-14,2,design
+e024,"changes revert to how they were before, like it never saved",play_store,2026-07-19,2,sync
+e025,why does it forget who i am every time my phone restarts,play_store,2026-11-09,2,login
+e026,want my lab partner to see the same checklist,app_store,2026-12-16,3,sharing
+e027,it would be great if due dates appeared in my google cal,app_store,2026-10-23,3,calendar
+e028,"I am a student journalist, could someone answer a few questions for an article?",support_email,2026-12-08,,other
+e029,Do you have stickers? Our club would love some.,support_email,2026-12-19,,other
+e030,let me give tasks to specific members,in_app,2026-10-09,3,sharing
+e031,want to drag an assignment to another day on the month grid,play_store,2026-07-05,3,calendar
+e032,save a local copy so it works without internet,survey,2026-08-18,3,offline
+e033,I never got the confirmation message needed to activate my profile.,support_email,2026-08-08,,login
+e034,"turned alerts on, off, on again. still nothing",play_store,2026-08-11,1,notifications
+e035,Entries made without a connection are rejected with an error.,support_email,2026-07-05,,offline
+e036,what i write on the computer never makes it to my phone,app_store,2026-09-10,1,sync
+e037,Can I connect my university Outlook schedule?,support_email,2026-08-15,,calendar
+e038,trash,app_store,2026-07-04,1,other
+e039,"my phone will not stop buzzing, five alerts for one quiz",play_store,2026-07-12,2,notifications
+e040,took me ten minutes to find settings,in_app,2026-10-23,2,design
+e041,any cheaper option for students,in_app,2026-11-13,3,billing
+e042,"only been a day, will update later",app_store,2026-10-19,3,other
+e043,qwerty,in_app,2026-07-19,,other
+e044,minimalist view pls,app_store,2026-10-19,3,design
+e045,automatic canvas import would save me so much typing,survey,2026-09-03,4,calendar
+e046,comments for group tasks would help,app_store,2026-09-17,4,sharing
+e047,my roommate recommended it and so far no regrets,app_store,2026-07-22,4,other
+e048,new look is fine i guess but it crashes every time i open it so who cares,app_store,2026-09-11,1,crash
+e049,i could make coffee in the time it takes to start,app_store,2026-10-25,2,speed
+e050,snoozing a reminder would be a lifesaver,app_store,2026-07-13,4,notifications
+e051,only one person can edit the joint list,play_store,2026-11-07,2,sharing
+e052,so helpful thank u,play_store,2026-08-03,5,other
+e053,sorting by deadline should be a thing,in_app,2026-10-12,3,find_organize
+e054,a whole semester of homework just evaporated,play_store,2026-07-15,1,sync
+e055,"typed the exact name in the search bar, no results",play_store,2026-08-05,2,find_organize
+e056,no signal no app. cmon,app_store,2026-07-10,2,offline
+e057,invited my group and none of them can open it,play_store,2026-11-04,2,sharing
+e058,the nagging about streaks makes me want to delete it,survey,2026-09-06,2,notifications
+e059,"all the classes are the same blue, let me customize",play_store,2026-12-16,3,design
+e060,usually fine but my tablet is always a day behind,app_store,2026-07-05,3,sync
+e061,I would like my payment returned. I did not agree to renew.,support_email,2026-08-21,,billing
+e062,the new layout hides the things i use most,app_store,2026-09-01,2,design
+e063,It stops responding and closes when I open settings.,support_email,2026-12-03,,crash
+e064,stuck outside my own account for a week now,play_store,2026-11-15,1,login
+e065,need to see the whole week laid out by hour,in_app,2026-09-08,3,calendar
+e066,"great app overall, search is nice, but the reminders just never fire for me",app_store,2026-09-14,3,notifications
+e067,the class schedule import brought in every holiday as homework,app_store,2026-09-27,2,calendar
+e068,the app dies as soon as i pick a photo,play_store,2026-07-22,1,crash
+e069,no comment,survey,2026-08-11,,other
+e070,ok,in_app,2026-12-18,,other
+e071,everything is listed two times since yesterday,app_store,2026-10-17,2,sync
+e072,folders or labels to group things,survey,2026-09-27,3,find_organize
+e073,Can I print the month to put on my wall?,support_email,2026-08-28,,export
+e074,decent,play_store,2026-09-04,4,other
+e075,"everything feels delayed, tap and wait, tap and wait",play_store,2026-07-03,2,speed
+e076,"The buttons are very small and close together, I keep pressing the wrong one.",support_email,2026-07-28,,design
+e077,let me choose how early to be reminded,in_app,2026-07-29,3,notifications
+e078,"its so bright at 1am, need a black background option",app_store,2026-11-09,3,design
+e079,The web version and the mobile version show completely different lists.,support_email,2026-08-16,,sync
+e080,imported events land on the wrong day,play_store,2026-11-06,2,calendar
+e081,FREE FOLLOWERS click my bio,play_store,2026-07-15,5,other
+e082,it's an app. it apps.,play_store,2026-10-06,3,other
+e083,love the calendar but i got charged twice and thats all i care about rn,play_store,2026-12-01,2,billing
+e084,My receipt shows two identical charges on the same day.,support_email,2026-08-22,,billing
+e085,drains my battery way faster than it should,play_store,2026-11-19,2,speed
+e086,money came out of my account after i ended the plan,app_store,2026-08-16,1,billing
+e087,the google button just bounces me back to the start page,in_app,2026-11-24,2,login
+e088,never pinged me about the essay deadline,app_store,2026-08-03,1,notifications
+e089,way overpriced for a to do list,play_store,2026-09-18,2,billing
+e090,How do I stop a former teammate from seeing our board?,support_email,2026-11-17,,sharing
+e091,basic stuff like a fourth class shouldnt cost extra,app_store,2026-12-08,2,billing
+e092,constant upgrade nagging,app_store,2026-09-13,2,billing
+e093,the heads up arrives after the thing is already due,app_store,2026-11-12,2,notifications
+e094,it says my credentials are invalid even though i copied them straight from my saved passwords,app_store,2026-10-12,1,login
+e095,should work in airplane mode like a normal planner,app_store,2026-11-07,3,offline
+e096,Is there a way to silence alerts overnight? I was woken twice.,support_email,2026-08-31,,notifications
+e097,"frozen solid on the loading of a repeating task, had to kill it",app_store,2026-08-26,2,crash
+e098,cannot launch it at all since installing the new version,app_store,2026-08-01,1,crash
+e099,the campus dead zones make this useless,in_app,2026-11-19,2,offline
+e100,forgot password page errors out so theres no way back in,app_store,2026-11-04,1,login
