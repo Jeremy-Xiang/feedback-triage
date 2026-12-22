@@ -29,6 +29,33 @@ export function fmt(n) {
   return Number.isFinite(n) ? String(Math.round(n * 100) / 100) : '';
 }
 
+// Star rating to mark style: 1-2 low, 3 mid, 4-5 high.
+export function toneOf(rating) {
+  if (rating === null || rating === undefined || rating === '') return 'none';
+  const n = Number(rating);
+  if (!Number.isFinite(n)) return 'none';
+  return n < 3 ? 'low' : n < 4 ? 'mid' : 'high';
+}
+
+// The first of the lowest-rated items. Unrated items are used only when nothing is rated.
+export function leadQuote(ids, byId) {
+  let lead = null;
+  let lowest = Infinity;
+  for (const id of ids || []) {
+    const row = byId.get(String(id));
+    if (!row) continue;
+    const rank = toneOf(row.rating) === 'none' ? Number.MAX_VALUE : Number(row.rating);
+    if (rank < lowest) [lead, lowest] = [row, rank];
+  }
+  return String(lead?.text ?? '').replace(/\s+/g, ' ').trim();
+}
+
+// Half a person-week per press, never below 0.5. A smaller typed value is not raised by "less".
+export function stepEffort(effort, dir) {
+  if (dir < 0 && effort <= 0.5) return effort;
+  return Math.max(0.5, Math.round((effort + 0.5 * dir) * 100) / 100);
+}
+
 function horizonMap(plan) {
   const map = new Map();
   for (const h of HORIZONS) for (const t of plan[h]) map.set(t.id, h);

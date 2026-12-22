@@ -1,9 +1,16 @@
 import { parseCSV, analyze, THEME_OPTIONS } from '../engine/index.js';
-import { HORIZONS, ruleText, buildRoadmap, fmt, toCSV, toMarkdown, isPlannable } from './plan.js';
+import {
+  HORIZONS, ruleText, buildRoadmap, fmt, toCSV, toMarkdown, isPlannable, toneOf, leadQuote, stepEffort,
+} from './plan.js';
 
 const SAMPLE_URL = new URL('../data/sample.csv', import.meta.url);
 const SOURCES_URL = new URL('../data/SOURCES.md', import.meta.url);
 const PAGE_SIZE = 25;
+const MAX_MARKS = 60;
+const EASE = 'cubic-bezier(.2,.7,.2,1)';
+const READER_HINT = 'Point at or tap a square to read that message.';
+const ACCURACY = { meaning: '57%', keywords: '33%' };
+const stillness = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -104,7 +111,10 @@ function loadText(text, sourceName, isSample) {
     state.rendering = true;
     $('#themes tbody').replaceChildren();
     state.rendering = false;
+    $('#roadmap').replaceChildren();
+    resetReader();
     render();
+    sortPile();
     $('#status').textContent = summary();
     upgrade(rows);
   } catch (err) {
@@ -265,9 +275,10 @@ function itemList(theme) {
 function renderTable() {
   const top = Math.max(...state.result.themes.filter(isPlannable).map((t) => t.rice), 0) || 1;
   const riceCell = (theme, other) => {
+    if (other) return el('div', {}, el('span', { text: 'Not planned' }));
     const bar = el('span', { class: 'bar', 'aria-hidden': 'true' });
-    bar.style.width = `${other ? 0 : (100 * theme.rice) / top}%`;
-    return el('div', {}, el('span', { text: fmt(theme.rice) }), bar);
+    bar.style.width = `${(100 * theme.rice) / top}%`;
+    return el('div', {}, el('span', { text: theme.rice.toFixed(2) }), bar);
   };
   const body = $('#themes tbody');
   const active = body.contains(document.activeElement) ? document.activeElement : null;
@@ -292,15 +303,16 @@ function renderTable() {
       renderTable();
       findControl('theme', theme.id)?.focus();
     });
-    const keywords = (theme.keywords || []).join(', ') + (other ? ' (not planned)' : '');
+    const keywords = (theme.keywords || []).join(', ');
+    const quote = leadQuote(theme.itemIds, state.byId);
     const cell = (label, content, cls = '') => el('td', { 'data-label': label, class: cls }, content);
     const cells = [
       cell('Rank', other ? '' : String(i + 1), 'rank'),
-      cell('Theme', el('div', {}, toggle, keywords ? el('span', { class: 'meta', text: keywords }) : null), 'name'),
+      cell('Theme', el('div', {}, toggle, quote ? el('span', { class: 'quote', text: `"${quote}"` }) : null), 'name'),
       cell('Reach', fmt(theme.reach), 'num'),
-      cell('Impact', fmt(theme.impact), 'num'),
-      cell('Confidence', fmt(theme.confidence), 'num'),
-      cell('Effort', other ? fmt(theme.effort) : keep ? null : effortInput(theme), 'num'),
+      cell('Impact', theme.impact.toFixed(2), 'num'),
+      cell('Confidence', theme.confidence.toFixed(2), 'num'),
+      cell('Effort', other ? '\u2013' : keep ? null : effortInput(theme), 'num'),
       cell('RICE', riceCell(theme, other), 'num rice'),
     ];
     let row;
@@ -312,7 +324,8 @@ function renderTable() {
       (kept ? after : before).push(row);
     }
     if (open) {
-      (kept ? after : before).push(el('tr', { class: 'detail' }, el('td', { colspan: '7' }, itemList(theme))));
+      const words = keywords ? el('p', { class: 'meta keywords', text: `Keywords: ${keywords}` }) : null;
+      (kept ? after : before).push(el('tr', { class: 'detail' }, el('td', { colspan: '7' }, words, itemList(theme))));
     }
   });
 
@@ -339,31 +352,198 @@ function renderTable() {
   (next || $('#themes-h')).focus({ preventScroll: true });
 }
 
+const count = (n, word) => `${fmt(n)} ${word}${n === 1 ? '' : 's'}`;
+
+function resetReader() {
+  $('#reader').classList.remove('reading');
+  $('#reader').textContent = READER_HINT;
+}
+
+function readMark(row) {
+  $('#reader').classList.add('reading');
+  const meta = [row.id, row.source, row.date, toneOf(row.rating) === 'none' ? 'no rating' : `${row.rating}/5`];
+  $('#reader').replaceChildren(
+    el('span', { class: 'reader-text', text: row.text }),
+    el('span', { class: 'reader-meta', text: meta.filter(Boolean).join(' · ') }),
+  );
+}
+
+function markList(theme) {
+  const ids = theme.itemIds || [];
+  const box = el('div', { class: 'marks', 'aria-hidden': 'true' });
+  for (const id of ids.slice(0, MAX_MARKS)) {
+    const row = state.byId.get(String(id));
+    if (!row) continue;
+    const mark = el('span', { class: 'mark', 'data-tone': toneOf(row.rating), 'data-item': row.id });
+    mark.addEventListener('pointerenter', () => readMark(row));
+    mark.addEventListener('click', () => readMark(row));
+    box.append(mark);
+  }
+  if (ids.length > MAX_MARKS) box.append(el('span', { class: 'marks-more', text: `+${ids.length - MAX_MARKS}` }));
+  return box;
+}
+
+function openTheme(themeId) {
+  state.open.add(themeId);
+  renderTable();
+  const toggle = findControl('theme', themeId);
+  if (!toggle) return;
+  toggle.scrollIntoView({ block: 'center', behavior: stillness.matches ? 'auto' : 'smooth' });
+  toggle.focus({ preventScroll: true });
+}
+
+function stepButton(theme, dir) {
+  const button = el('button', {
+    type: 'button', class: 'step', 'data-step': String(dir), 'data-theme': theme.id,
+    'aria-label': `${dir < 0 ? 'Less' : 'More'} effort for ${theme.label}`, text: dir < 0 ? '\u2212' : '+',
+  });
+  button.disabled = dir < 0 && theme.effort <= 0.5;
+  button.addEventListener('click', () => {
+    showError('');
+    state.effort[theme.id] = stepEffort(theme.effort, dir);
+    rerank();
+  });
+  return button;
+}
+
+function card(theme, rank) {
+  const title = el('button', { type: 'button', class: 'card-title theme-link', 'data-theme': theme.id, text: theme.label });
+  title.addEventListener('click', () => openTheme(theme.id));
+  return el('li', { class: 'card', 'data-theme': theme.id },
+    el('div', { class: 'card-head' },
+      el('span', { class: 'card-rank', text: String(rank) }),
+      title,
+      el('span', { class: 'card-rice', title: 'RICE score', text: theme.rice.toFixed(2) }),
+    ),
+    markList(theme),
+    el('div', { class: 'card-foot' },
+      el('span', { class: 'card-reach', text: count(theme.reach, 'item') }),
+      el('div', { class: 'stepper' },
+        stepButton(theme, -1),
+        el('span', { class: 'effort-value', text: `${fmt(theme.effort)} pw` }),
+        stepButton(theme, 1),
+      ),
+    ),
+    theme.effort > state.capacity
+      ? el('p', { class: 'card-warn', text: 'Larger than one horizon. Consider splitting.' }) : null,
+  );
+}
+
+// Where each card and mark is drawn now, measured from the board so page scroll does not matter.
+function positions(box) {
+  const origin = box.getBoundingClientRect();
+  const read = (selector, key) => new Map([...box.querySelectorAll(selector)].map((node) => {
+    const rect = node.getBoundingClientRect();
+    return [node.dataset[key], { x: rect.left - origin.left, y: rect.top - origin.top }];
+  }));
+  return { cards: read('.card', 'theme'), marks: read('.mark', 'item') };
+}
+
+function stopMotion() {
+  for (const animation of $('#roadmap').getAnimations({ subtree: true })) animation.cancel();
+}
+
+// Cards and marks start where they were and glide to where they are now.
+function glide(box, from) {
+  const to = positions(box);
+  const shift = (before, after) => (before && after ? { x: before.x - after.x, y: before.y - after.y } : { x: 0, y: 0 });
+  const move = (node, { x, y }) => {
+    if (Math.abs(x) < 0.5 && Math.abs(y) < 0.5) return;
+    node.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], { duration: 450, easing: EASE });
+  };
+  for (const node of box.querySelectorAll('.card')) {
+    const id = node.dataset.theme;
+    const outer = shift(from.cards.get(id), to.cards.get(id));
+    move(node, outer);
+    // A mark already rides along with its card, so it only needs the rest of the way.
+    for (const mark of node.querySelectorAll('.mark')) {
+      const own = from.marks.get(mark.dataset.item);
+      if (!own) continue;
+      const total = shift(own, to.marks.get(mark.dataset.item));
+      move(mark, { x: total.x - outer.x, y: total.y - outer.y });
+    }
+  }
+}
+
+// Every mark starts in one jumbled pile, laid out in file order, then flies to its card. Now goes first.
+function sortPile() {
+  stopMotion();
+  if (stillness.matches) return;
+  const box = $('#roadmap');
+  const marks = [...box.querySelectorAll('.mark')];
+  if (!marks.length) return;
+  const area = box.getBoundingClientRect();
+  const top = Math.max(area.top, 0);
+  const bottom = Math.max(top, Math.min(area.bottom, window.innerHeight));
+  const centre = { x: area.left + area.width / 2, y: (top + bottom) / 2 };
+  const radius = Math.min(150, area.width * 0.4, 9 * Math.sqrt(marks.length));
+  const order = new Map(state.rows.map((row, i) => [String(row.id), i]));
+  const starts = marks.map((mark) => mark.getBoundingClientRect());
+  marks.forEach((mark, k) => {
+    const i = order.get(mark.dataset.item) ?? k;
+    const angle = i * 2.39996;
+    const reach = radius * Math.sqrt((i + 0.5) / state.rows.length);
+    const x = centre.x + reach * Math.cos(angle) - starts[k].left;
+    const y = centre.y + reach * 0.6 * Math.sin(angle) - starts[k].top;
+    mark.animate(
+      [{ transform: `translate(${x}px, ${y}px) rotate(${(i * 47) % 90 - 45}deg)` }, { transform: 'none' }],
+      { duration: 700, delay: 150 + (450 * k) / marks.length, easing: EASE, fill: 'backwards' },
+    );
+  });
+}
+
 function renderRoadmap() {
   state.plan = buildRoadmap(state.result.themes, state.capacity);
   $('#rule').textContent = ruleText(state.capacity);
   const box = $('#roadmap');
-  box.replaceChildren();
-  for (const horizon of HORIZONS) {
+  const active = box.contains(document.activeElement) ? document.activeElement : null;
+  const focus = active && { theme: active.dataset.theme, step: active.dataset.step };
+  // Measured before the old cards go, so a move that is interrupted carries on from where it was.
+  const from = !stillness.matches && box.childElementCount ? positions(box) : null;
+  stopMotion();
+  const ranks = new Map(state.result.themes.map((t, i) => [t.id, i + 1]));
+  box.replaceChildren(...HORIZONS.map((horizon) => {
     const themes = state.plan[horizon];
     const used = themes.reduce((sum, t) => sum + t.effort, 0);
-    const list = el('ol', {}, ...themes.map((t) => el('li', {},
-      el('strong', { text: t.label }),
-      el('span', { class: 'meta', text: `RICE ${fmt(t.rice)} · ${fmt(t.effort)} pw` +
-        (t.effort > state.capacity ? ' · larger than one horizon, consider splitting' : '') }),
-    )));
-    box.append(el('div', { class: 'horizon', 'data-horizon': horizon },
-      el('h3', { text: horizon }),
-      el('p', { class: 'meta', text: `${fmt(used)} person-weeks` }),
-      themes.length ? list : el('p', { class: 'meta', text: 'Nothing here.' }),
-    ));
+    const limited = horizon !== 'Later';
+    const load = limited
+      ? `${fmt(used)} of ${count(state.capacity, 'person-week')}`
+      : count(used, 'person-week');
+    let meter = null;
+    if (limited) {
+      meter = el('div', { class: 'meter', 'aria-hidden': 'true' });
+      meter.style.setProperty('--used', String(Math.min(1, used / state.capacity)));
+    }
+    return el('div', { class: 'horizon', 'data-horizon': horizon },
+      el('header', { class: 'lane-head' }, el('h3', { text: horizon }), el('p', { class: 'lane-load', text: load })),
+      meter,
+      themes.length
+        ? el('ol', { class: 'cards' }, ...themes.map((t) => card(t, ranks.get(t.id))))
+        : el('p', { class: 'lane-empty', text: 'Nothing here.' }),
+    );
+  }));
+  if (from) glide(box, from);
+  if (!focus) return;
+  const mine = [...box.querySelectorAll('button[data-theme]')].filter((n) => n.dataset.theme === focus.theme);
+  const next = mine.find((n) => n.dataset.step === focus.step && !n.disabled)
+    || mine.find((n) => n.classList.contains('theme-link'));
+  if (next) next.focus();
+  else {
+    $('#road-h').setAttribute('tabindex', '-1');
+    $('#road-h').focus({ preventScroll: true });
   }
+}
+
+function renderAccuracy() {
+  $('#accuracy').textContent =
+    `Grouping is right about ${ACCURACY[method()]} of the time on held-out synthetic items. How it works`;
 }
 
 function render() {
   $('#results').hidden = false;
   renderTable();
   renderRoadmap();
+  renderAccuracy();
 }
 
 // How the table on screen was grouped. Keywords until the model has finished.
@@ -398,7 +578,7 @@ async function loadNotice() {
     const res = await fetch(SOURCES_URL);
     if (!res.ok) return;
     if (/synthetic/i.test(await res.text())) {
-      state.syntheticNote = 'Synthetic data: the sample feedback was made up for this demo. It is not from real users.';
+      state.syntheticNote = 'Synthetic data: this sample was made up for the demo and is not from real users.';
       renderNotice();
     }
   } catch { /* no notes file, no notice */ }
@@ -432,6 +612,12 @@ $('#capacity').addEventListener('change', (event) => {
   state.capacity = value;
   if (state.result) renderRoadmap();
 });
+$('#replay').addEventListener('click', sortPile);
+// The message stays pinned on screen until Escape or a press anywhere else.
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') resetReader(); });
+document.addEventListener('pointerdown', (event) => { if (!event.target.closest('.mark, #reader')) resetReader(); });
+$('#accuracy').addEventListener('click', () => { $('#how').open = true; });
+stillness.addEventListener('change', () => { if (stillness.matches) stopMotion(); });
 $('#export-csv').addEventListener('click', () => {
   download('feedback-themes.csv', 'text/csv;charset=utf-8', toCSV(state.result.themes, state.plan, { method: method() }));
 });

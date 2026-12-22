@@ -15,32 +15,57 @@
         <h1>Feedback Triage</h1>
         <p class="sub">Turn a pile of user feedback into a ranked roadmap. Your data stays in your browser.</p>
       </div>
-      <div class="row">
+      <div class="row actions">
         <button type="button" id="load-sample" class="quiet">Load sample</button>
         <label class="button" for="file">Upload CSV</label>
         <input type="file" id="file" accept=".csv,text/csv" class="visually-hidden">
+        <details class="paste">
+          <summary>Paste CSV</summary>
+          <div class="paste-body">
+            <label for="paste" class="hint">Header row: id,text,source,date,rating. Rating is 1 to 5 or blank.</label>
+            <textarea id="paste" rows="6" spellcheck="false" placeholder="id,text,source,date,rating"></textarea>
+            <button type="button" id="analyze-paste">Analyze pasted CSV</button>
+          </div>
+        </details>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <div id="synthetic" class="notice" role="note" hidden></div>
     <div class="statusline">
+      <div id="synthetic" class="notice" role="note" hidden></div>
       <p id="status" role="status">Loading sample data...</p>
       <p id="engine" role="status"></p>
     </div>
     <p id="error" class="error" role="alert" hidden></p>
-    <details class="paste">
-      <summary>Paste CSV instead</summary>
-      <label for="paste" class="hint">Header row: id,text,source,date,rating. Rating is 1 to 5 or blank.</label>
-      <textarea id="paste" rows="6" spellcheck="false" placeholder="id,text,source,date,rating"></textarea>
-      <button type="button" id="analyze-paste">Analyze pasted CSV</button>
-    </details>
 
-    <div id="results" class="layout" hidden>
+    <div id="results" hidden>
+      <section class="board" aria-labelledby="road-h">
+        <div class="board-head">
+          <h2 id="road-h">Roadmap</h2>
+          <div class="capacity">
+            <label for="capacity">Person-weeks per horizon</label>
+            <input type="number" id="capacity" min="0.5" step="0.5" value="4" inputmode="decimal">
+          </div>
+          <ul id="legend" aria-label="Mark shapes by star rating">
+            <li><span class="mark" data-tone="low"></span>1–2 stars</li>
+            <li><span class="mark" data-tone="mid"></span>3</li>
+            <li><span class="mark" data-tone="high"></span>4–5</li>
+            <li><span class="mark" data-tone="none"></span>No rating</li>
+          </ul>
+          <button type="button" id="replay" class="quiet">Sort again</button>
+          <button type="button" id="export-csv" class="quiet">Download CSV</button>
+          <button type="button" id="export-md" class="quiet">Download Markdown</button>
+        </div>
+        <div id="roadmap" class="horizons"></div>
+        <p id="reader">Point at or tap a square to read that message.</p>
+        <a id="accuracy" href="#how">Grouping is right about 57% of the time on held-out synthetic items. How it works</a>
+        <p id="rule" class="hint"></p>
+      </section>
+
       <section aria-labelledby="themes-h" class="themes">
         <h2 id="themes-h" tabindex="-1">Ranked themes</h2>
-        <p class="hint">Set effort in person-weeks and the roadmap updates. Select a theme to read its feedback and move rows that are in the wrong place. With the keyboard, choose a theme in "Move to" and press Enter.</p>
+        <p class="hint">Set effort in person-weeks, or select a theme to read its feedback and move rows that are in the wrong place. With the keyboard, choose a theme in "Move to" and press Enter.</p>
         <table id="themes">
           <thead>
             <tr>
@@ -50,7 +75,7 @@
           </thead>
           <tbody></tbody>
         </table>
-        <details class="how">
+        <details class="how" id="how">
           <summary>How it works, and how often it is wrong</summary>
           <ul id="formulas">
             <li>A small language model (all-MiniLM-L6-v2) puts each item in the theme whose example sentences are closest in meaning, or in "Other" if none is close enough. A keyword match adds a little weight. Pure praise is set aside. If the model cannot load, keyword rules group the items instead.</li>
@@ -65,20 +90,6 @@
           </ul>
         </details>
       </section>
-
-      <aside aria-labelledby="road-h">
-        <h2 id="road-h">Roadmap</h2>
-        <div class="row">
-          <label for="capacity">Person-weeks per horizon</label>
-          <input type="number" id="capacity" min="0.5" step="0.5" value="4" inputmode="decimal">
-        </div>
-        <div id="roadmap" class="horizons"></div>
-        <p id="rule" class="hint"></p>
-        <div class="row">
-          <button type="button" id="export-csv" class="quiet">Download CSV</button>
-          <button type="button" id="export-md" class="quiet">Download Markdown</button>
-        </div>
-      </aside>
     </div>
   </main>
 
