@@ -11,9 +11,9 @@
 <body>
   <header class="top">
     <div class="wrap">
-      <div>
+      <div class="brand">
         <h1>Feedback Triage</h1>
-        <p class="sub">Turn a pile of user feedback into a ranked roadmap. Your data stays in your browser.</p>
+        <p class="sub">Your data stays in your browser.</p>
       </div>
       <div class="row actions">
         <button type="button" id="load-sample" class="quiet">Load sample</button>
@@ -32,6 +32,7 @@
   </header>
 
   <main class="wrap">
+    <p id="verdict">Turn a pile of user feedback into a ranked roadmap.</p>
     <div class="statusline">
       <div id="synthetic" class="notice" role="note" hidden></div>
       <p id="status" role="status">Loading sample data...</p>
@@ -42,7 +43,7 @@
     <div id="results" hidden>
       <section class="board" aria-labelledby="road-h">
         <div class="board-head">
-          <h2 id="road-h">Roadmap</h2>
+          <h2 id="road-h" class="visually-hidden">Roadmap</h2>
           <div class="capacity">
             <label for="capacity">Person-weeks per horizon</label>
             <input type="number" id="capacity" min="0.5" step="0.5" value="4" inputmode="decimal">
@@ -57,8 +58,12 @@
           <button type="button" id="export-csv" class="quiet">Download CSV</button>
           <button type="button" id="export-md" class="quiet">Download Markdown</button>
         </div>
-        <div id="roadmap" class="horizons"></div>
-        <p id="reader">Point at or tap a square to read that message.</p>
+        <div id="stage">
+          <div id="roadmap" class="horizons"></div>
+          <canvas id="field" aria-hidden="true"></canvas>
+          <p id="reader" hidden></p>
+        </div>
+        <p id="reader-hint" class="hint">Each mark is one message. Point at or tap one to read it. With a mouse, drag it onto another theme if it is in the wrong place.</p>
         <a id="accuracy" href="#how">Grouping is right about 57% of the time on held-out synthetic items. How it works</a>
         <p id="rule" class="hint"></p>
       </section>

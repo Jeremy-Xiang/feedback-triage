@@ -46,7 +46,7 @@ self.onmessage = ({ data: { job, rows } }) => {
         if (i % YIELD_EVERY === 0) await new Promise((resolve) => setTimeout(resolve));
         if (job !== latest) return self.postMessage({ job, cancelled: true });
         vectors.set(row.id, await encode(row.text));
-        if (i % 20 === 0) self.postMessage({ job, done: i, total: rows.length });
+        if (i % 4 === 0) self.postMessage({ job, done: i, total: rows.length });
       }
       self.postMessage({ job, vectors, prototypes });
     } catch (err) {

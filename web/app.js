@@ -2,13 +2,13 @@ import { parseCSV, analyze, THEME_OPTIONS } from '../engine/index.js';
 import {
   HORIZONS, ruleText, buildRoadmap, fmt, toCSV, toMarkdown, isPlannable, toneOf, leadQuote, stepEffort,
 } from './plan.js';
+import { createField } from './field.js';
 
 const SAMPLE_URL = new URL('../data/sample.csv', import.meta.url);
 const SOURCES_URL = new URL('../data/SOURCES.md', import.meta.url);
 const PAGE_SIZE = 25;
 const MAX_MARKS = 60;
 const EASE = 'cubic-bezier(.2,.7,.2,1)';
-const READER_HINT = 'Point at or tap a square to read that message.';
 const ACCURACY = { meaning: '57%', keywords: '33%' };
 const stillness = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -19,6 +19,15 @@ const state = {
   capacity: 4, sourceName: '', isSample: false, syntheticNote: '',
   open: new Set(), shown: new Map(), load: 0, meaning: {}, overrides: Object.create(null), rendering: false,
 };
+
+// One grain per message, drawn on a canvas over the lanes. Dragging a grain onto another theme moves that row.
+const field = createField({
+  stage: $('#stage'), box: $('#roadmap'), canvas: $('#field'), still: stillness,
+  onRead: (id, at) => { const row = state.byId.get(String(id)); if (row) readMark(row, at); },
+  onDrop: (id, from, to) => { resetReader(); moveRow(id, from, to, null); },
+});
+if (field) $('#stage').classList.add('live');
+window.triageField = field;
 
 // Meaning-based grouping runs in a worker. Keyword results show first, so the page is never empty.
 let worker;
@@ -55,10 +64,16 @@ function summary() {
 
 async function upgrade(rows) {
   const current = () => state.rows === rows;
+  const order = fileOrder(rows);
+  let read = 0;
   setEngine('loading', 'Keyword grouping shown. Loading the language model (about 37 MB)...');
   try {
     const data = await embedRows(rows, (done, total) => {
-      if (current()) setEngine('loading', `Reading feedback by meaning: ${done} of ${total}`);
+      if (!current()) return;
+      setEngine('loading', `Reading feedback by meaning: ${done} of ${total}`);
+      // Each grain blinks as the model reaches its row.
+      field?.scan(read, done + 1, (id) => order.get(String(id)) ?? -1);
+      read = done + 1;
     });
     if (!data || !current()) return;
     state.meaning = { vectors: data.vectors, prototypes: data.prototypes };
@@ -354,18 +369,38 @@ function renderTable() {
 
 const count = (n, word) => `${fmt(n)} ${word}${n === 1 ? '' : 's'}`;
 
+const fileOrder = (rows) => new Map(rows.map((row, i) => [String(row.id), i]));
+const floats = window.matchMedia('(hover: hover) and (min-width: 921px)');
+
 function resetReader() {
-  $('#reader').classList.remove('reading');
-  $('#reader').textContent = READER_HINT;
+  $('#reader').hidden = true;
+  $('#reader').replaceChildren();
+  field?.clearHot();
 }
 
-function readMark(row) {
-  $('#reader').classList.add('reading');
+// The message appears beside its grain. On a phone it sits at the bottom of the screen instead.
+function readMark(row, at) {
+  const reader = $('#reader');
   const meta = [row.id, row.source, row.date, toneOf(row.rating) === 'none' ? 'no rating' : `${row.rating}/5`];
-  $('#reader').replaceChildren(
+  reader.replaceChildren(
     el('span', { class: 'reader-text', text: row.text }),
     el('span', { class: 'reader-meta', text: meta.filter(Boolean).join(' · ') }),
   );
+  reader.hidden = false;
+  const float = Boolean(at) && floats.matches;
+  reader.classList.toggle('floating', float);
+  if (!float) {
+    reader.style.left = '';
+    reader.style.top = '';
+    return;
+  }
+  const stage = $('#stage');
+  const gap = at.size + 10;
+  const left = Math.max(0, Math.min(stage.clientWidth - reader.offsetWidth, at.x - reader.offsetWidth / 2));
+  const above = at.y - gap - reader.offsetHeight;
+  const roomAbove = stage.getBoundingClientRect().top + above > 8;
+  reader.style.left = `${left}px`;
+  reader.style.top = `${roomAbove ? above : at.y + gap}px`;
 }
 
 function markList(theme) {
@@ -375,8 +410,9 @@ function markList(theme) {
     const row = state.byId.get(String(id));
     if (!row) continue;
     const mark = el('span', { class: 'mark', 'data-tone': toneOf(row.rating), 'data-item': row.id });
-    mark.addEventListener('pointerenter', () => readMark(row));
-    mark.addEventListener('click', () => readMark(row));
+    // Without a canvas the squares in the page are the marks, and answer the pointer themselves.
+    mark.addEventListener('pointerenter', () => { if (!field) readMark(row); });
+    mark.addEventListener('click', () => { if (!field) readMark(row); });
     box.append(mark);
   }
   if (ids.length > MAX_MARKS) box.append(el('span', { class: 'marks-more', text: `+${ids.length - MAX_MARKS}` }));
@@ -456,6 +492,7 @@ function glide(box, from) {
     const outer = shift(from.cards.get(id), to.cards.get(id));
     move(node, outer);
     // A mark already rides along with its card, so it only needs the rest of the way.
+    if (field) continue;
     for (const mark of node.querySelectorAll('.mark')) {
       const own = from.marks.get(mark.dataset.item);
       if (!own) continue;
@@ -465,30 +502,16 @@ function glide(box, from) {
   }
 }
 
-// Every mark starts in one jumbled pile, laid out in file order, then flies to its card. Now goes first.
+// Every grain starts scattered over the board in file order, then flies to its theme. Now goes first.
 function sortPile() {
   stopMotion();
-  if (stillness.matches) return;
-  const box = $('#roadmap');
-  const marks = [...box.querySelectorAll('.mark')];
-  if (!marks.length) return;
-  const area = box.getBoundingClientRect();
-  const top = Math.max(area.top, 0);
-  const bottom = Math.max(top, Math.min(area.bottom, window.innerHeight));
-  const centre = { x: area.left + area.width / 2, y: (top + bottom) / 2 };
-  const radius = Math.min(150, area.width * 0.4, 9 * Math.sqrt(marks.length));
-  const order = new Map(state.rows.map((row, i) => [String(row.id), i]));
-  const starts = marks.map((mark) => mark.getBoundingClientRect());
-  marks.forEach((mark, k) => {
-    const i = order.get(mark.dataset.item) ?? k;
-    const angle = i * 2.39996;
-    const reach = radius * Math.sqrt((i + 0.5) / state.rows.length);
-    const x = centre.x + reach * Math.cos(angle) - starts[k].left;
-    const y = centre.y + reach * 0.6 * Math.sin(angle) - starts[k].top;
-    mark.animate(
-      [{ transform: `translate(${x}px, ${y}px) rotate(${(i * 47) % 90 - 45}deg)` }, { transform: 'none' }],
-      { duration: 700, delay: 150 + (450 * k) / marks.length, easing: EASE, fill: 'backwards' },
-    );
+  if (!field || !state.result) return;
+  const order = fileOrder(state.rows);
+  const arrival = field.pile((id) => order.get(String(id)), state.rows.length);
+  if (!arrival) return;
+  // Each theme's words wait for its grains.
+  [...$('#roadmap').querySelectorAll('.card')].forEach((node, i) => {
+    node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: arrival(i) - 150, easing: 'ease-out', fill: 'backwards' });
   });
 }
 
@@ -509,19 +532,39 @@ function renderRoadmap() {
     const load = limited
       ? `${fmt(used)} of ${count(state.capacity, 'person-week')}`
       : count(used, 'person-week');
+    // One segment per theme, as wide as its effort. What is left of the horizon stays empty.
     let meter = null;
     if (limited) {
       meter = el('div', { class: 'meter', 'aria-hidden': 'true' });
-      meter.style.setProperty('--used', String(Math.min(1, used / state.capacity)));
+      for (const theme of themes) {
+        const part = el('span', { class: 'part' });
+        part.style.flexGrow = String(theme.effort);
+        meter.append(part);
+      }
+      const spare = state.capacity - used;
+      if (spare > 1e-9) {
+        const part = el('span', { class: 'part spare' });
+        part.style.flexGrow = String(spare);
+        meter.append(part);
+      }
     }
+    // The fuller a horizon, the heavier its name is set.
+    const name = el('h3', { text: horizon });
+    const weight = limited ? Math.round(300 + 600 * Math.min(1, used / state.capacity)) : 300;
+    name.style.fontWeight = String(state.weights?.[horizon] ?? weight);
+    state.weights = { ...state.weights, [horizon]: weight };
+    requestAnimationFrame(() => { name.style.fontWeight = String(weight); });
     return el('div', { class: 'horizon', 'data-horizon': horizon },
-      el('header', { class: 'lane-head' }, el('h3', { text: horizon }), el('p', { class: 'lane-load', text: load })),
+      el('header', { class: 'lane-head' }, name, el('p', { class: 'lane-load', text: load })),
       meter,
       themes.length
         ? el('ol', { class: 'cards' }, ...themes.map((t) => card(t, ranks.get(t.id))))
         : el('p', { class: 'lane-empty', text: 'Nothing here.' }),
     );
   }));
+  renderVerdict();
+  // Slots are measured before the cards start to glide, so the grains aim at where things end up.
+  field?.sync();
   if (from) glide(box, from);
   if (!focus) return;
   const mine = [...box.querySelectorAll('button[data-theme]')].filter((n) => n.dataset.theme === focus.theme);
@@ -532,6 +575,18 @@ function renderRoadmap() {
     $('#road-h').setAttribute('tabindex', '-1');
     $('#road-h').focus({ preventScroll: true });
   }
+}
+
+// The result in one sentence. Every number is counted from the loaded file and the plan on screen.
+function renderVerdict() {
+  const themes = state.result.themes.filter(isPlannable).length;
+  const now = state.plan.Now.length;
+  const n = (value) => el('b', { text: fmt(value) });
+  $('#verdict').replaceChildren(
+    n(state.rows.length), ` message${state.rows.length === 1 ? '' : 's'}. `,
+    n(themes), ` theme${themes === 1 ? '' : 's'} to plan. `,
+    n(now), ` fit${now === 1 ? 's' : ''} in the first ${count(state.capacity, 'person-week')}.`,
+  );
 }
 
 function renderAccuracy() {
@@ -615,9 +670,16 @@ $('#capacity').addEventListener('change', (event) => {
 $('#replay').addEventListener('click', sortPile);
 // The message stays pinned on screen until Escape or a press anywhere else.
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') resetReader(); });
-document.addEventListener('pointerdown', (event) => { if (!event.target.closest('.mark, #reader')) resetReader(); });
+document.addEventListener('pointerdown', (event) => {
+  if (!event.target.closest('.mark, #reader') && !field?.claimed(event)) resetReader();
+});
 $('#accuracy').addEventListener('click', () => { $('#how').open = true; });
-stillness.addEventListener('change', () => { if (stillness.matches) stopMotion(); });
+stillness.addEventListener('change', () => {
+  if (stillness.matches) stopMotion();
+  field?.sync();
+});
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => field?.sync());
+document.fonts?.ready.then(() => field?.sync({ snap: true }));
 $('#export-csv').addEventListener('click', () => {
   download('feedback-themes.csv', 'text/csv;charset=utf-8', toCSV(state.result.themes, state.plan, { method: method() }));
 });
