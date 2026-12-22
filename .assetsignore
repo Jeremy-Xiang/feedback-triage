@@ -1,0 +1,12 @@
+.git
+.gitignore
+.gitattributes
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+tests
+docs
+package.json
+data/eval.csv
+data/holdout.csv
